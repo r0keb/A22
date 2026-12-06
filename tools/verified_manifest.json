@@ -1,0 +1,1645 @@
+{
+  "schema": 1,
+  "original_patcher_sha256": "027949d63e7aaeb9293329f8163036d73b4ad06ab8ae95cb88fd21a1bde95de0",
+  "corrected_patcher_sha256": "cfdf830176e2be5c200409b2e0ea271a922e48e5089b94f4d9b5a92fb5c2f174",
+  "original_reference_reproduced_byte_for_byte": true,
+  "original_dependency_imports_executed": false,
+  "original_outer_repacker_executed": false,
+  "hardware_boot_tested": false,
+  "hardware_boot_reports": [
+    {
+      "device": "movil21",
+      "reported_by": "user",
+      "date": "2026-12-04",
+      "result": "working",
+      "source_sha256": "ffb85c1fb0fb97dd645f0ef30bb4accc9ef9247c653dec1dc6b8762cb97665e2",
+      "candidate_sha256": "537b18b250db9f1a1ea47c26c31e3277c8a147fe20a5c4514bccdfa8c1d910a7"
+    }
+  ],
+  "images": [
+    {
+      "label": "reference_DWH4",
+      "builds": [
+        "A226BXXU7DWH4"
+      ],
+      "inputs": [
+        "chain/zip/backup/lk.bin"
+      ],
+      "source_sha256": "b0def24e3530037b583f4df59709ef5247b85d0060260ce5beb324e6e00e2b4e",
+      "candidate_sha256": "70e1000edbb7a66c3a6defcb388445777e6c4dd9e879571195cb566cf53a1c96",
+      "candidate": "analysis/lk_audit_fixed/reference_DWH4/candidate.bin",
+      "base": "0x48200000",
+      "header_size": "0x200",
+      "payload_size": "0x16e1bc",
+      "original_logic_completed": true,
+      "original_issues": [
+        "warranty_bit_restores_LR_without_returning"
+      ],
+      "corrected_static_checks": "passed",
+      "events": [
+        {
+          "patch": "lk_device_corrupted_patch",
+          "payload_offset": "0x9730a",
+          "file_offset": "0x9750a",
+          "va": "0x4829730a",
+          "anchor": "It can't be trusted and may not work properly.",
+          "anchor_va": "0x482f9c48",
+          "before": "00d0",
+          "after": "00bf",
+          "size": 2,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_do_decision_patch",
+          "payload_offset": "0x24538",
+          "file_offset": "0x24738",
+          "va": "0x48224538",
+          "anchor": "_do_decision",
+          "anchor_va": "0x482d0f90",
+          "before": "f8b50446",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_userdata_wipe_patch",
+          "payload_offset": "0x28afc",
+          "file_offset": "0x28cfc",
+          "va": "0x48228afc",
+          "anchor": "recovery\n--wipe_data\n--reason=ChangeDeviceState\n",
+          "anchor_va": "0x482d3d1c",
+          "before": "784483b0",
+          "after": "0120f0bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_is_sbc_patch",
+          "payload_offset": "0x16c2a",
+          "file_offset": "0x16e2a",
+          "va": "0x48216c2a",
+          "anchor": "[SEC_POLICY] lock_state(default) = 0x%x",
+          "anchor_va": "0x482b3100",
+          "before": "c0f34000",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_warranty_bit_patch",
+          "payload_offset": "0x29228",
+          "file_offset": "0x29428",
+          "va": "0x48229228",
+          "anchor": "Set Warranty Bit : %s\n",
+          "anchor_va": "0x482d3f0c",
+          "before": "2de9f041",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_oem_img_auth_patch",
+          "payload_offset": "0xa6466",
+          "file_offset": "0xa6666",
+          "va": "0x482a6466",
+          "anchor": "[%s][oem] img auth fail (0x%x)\n",
+          "anchor_va": "0x482ff0ac",
+          "before": "fff7fdf8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_check_secure_boot_patch",
+          "payload_offset": "0x24524",
+          "file_offset": "0x24724",
+          "va": "0x48224524",
+          "anchor": "%s : Custom image, considered a FAC version",
+          "anchor_va": "0x482d122c",
+          "before": "fff70cff384631462a46",
+          "after": "0021016041654ff00001",
+          "size": 10,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_get_efuse_blow_status_patch",
+          "payload_offset": "0x285de",
+          "file_offset": "0x287de",
+          "va": "0x482285de",
+          "anchor": "%s: secure_lock %d\n",
+          "anchor_va": "0x482d3820",
+          "before": "1b20d9f7",
+          "after": "0020f8bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_patch",
+          "payload_offset": "0x94a00",
+          "file_offset": "0x94c00",
+          "va": "0x48294a00",
+          "anchor": ": Hash of data does not match digest in descriptor.\n",
+          "anchor_va": "0x482f8e24",
+          "before": "01f054f9",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_safe_memcmp_patch",
+          "payload_offset": "0x96826",
+          "file_offset": "0x96a26",
+          "va": "0x48296826",
+          "anchor": "Hash does not match!\n",
+          "anchor_va": "0x482f9a0c",
+          "before": "fff741fa",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_2_patch",
+          "payload_offset": "0x95854",
+          "file_offset": "0x95a54",
+          "va": "0x48295854",
+          "anchor": "Error clearing avb.managed_verity_mode.\n",
+          "anchor_va": "0x482f9520",
+          "before": "00f0d6f8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_load_and_verify_vbmeta_patch",
+          "payload_offset": "0x940ce",
+          "file_offset": "0x942ce",
+          "va": "0x482940ce",
+          "anchor": ": Public key used to sign data does not match key in chain partition descriptor.\n",
+          "anchor_va": "0x482f8b44",
+          "before": "01f0edfd",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_enable_uart_logs_patch",
+          "payload_offset": "0xd5f58",
+          "file_offset": "0xd6158",
+          "va": "0x482d5f58",
+          "anchor": "mtk_printk_ctrl.disable_uart=1",
+          "anchor_va": "0x482d5f58",
+          "before": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d31",
+          "after": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d30",
+          "size": 30,
+          "bounds_ok": true
+        }
+      ]
+    },
+    {
+      "label": "phone1",
+      "builds": [
+        "A226BXXSBDZC3"
+      ],
+      "inputs": [
+        "LKs/phone1/lk1.bin",
+        "LKs/phone7/lk7.bin",
+        "LKs/phone10/lk10.bin",
+        "moviles/movil21/lk.bin",
+        "moviles/movil24/lk.bin",
+        "moviles/movil26/lk.bin",
+        "moviles/movil29/lk.bin",
+        "moviles/movil33/lk.bin"
+      ],
+      "source_sha256": "ffb85c1fb0fb97dd645f0ef30bb4accc9ef9247c653dec1dc6b8762cb97665e2",
+      "candidate_sha256": "537b18b250db9f1a1ea47c26c31e3277c8a147fe20a5c4514bccdfa8c1d910a7",
+      "candidate": "analysis/lk_audit_fixed/phone1/candidate.bin",
+      "base": "0x48200000",
+      "header_size": "0x200",
+      "payload_size": "0x16e19c",
+      "original_logic_completed": true,
+      "original_issues": [
+        "warranty_bit_restores_LR_without_returning"
+      ],
+      "corrected_static_checks": "passed",
+      "events": [
+        {
+          "patch": "lk_device_corrupted_patch",
+          "payload_offset": "0x9730a",
+          "file_offset": "0x9750a",
+          "va": "0x4829730a",
+          "anchor": "It can't be trusted and may not work properly.",
+          "anchor_va": "0x482f9c28",
+          "before": "00d0",
+          "after": "00bf",
+          "size": 2,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_do_decision_patch",
+          "payload_offset": "0x245a0",
+          "file_offset": "0x247a0",
+          "va": "0x482245a0",
+          "anchor": "_do_decision",
+          "anchor_va": "0x482d0f84",
+          "before": "f8b50446",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_userdata_wipe_patch",
+          "payload_offset": "0x28b64",
+          "file_offset": "0x28d64",
+          "va": "0x48228b64",
+          "anchor": "recovery\n--wipe_data\n--reason=ChangeDeviceState\n",
+          "anchor_va": "0x482d3d10",
+          "before": "784483b0",
+          "after": "0120f0bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_is_sbc_patch",
+          "payload_offset": "0x16c2a",
+          "file_offset": "0x16e2a",
+          "va": "0x48216c2a",
+          "anchor": "[SEC_POLICY] lock_state(default) = 0x%x",
+          "anchor_va": "0x482b3100",
+          "before": "c0f34000",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_warranty_bit_patch",
+          "payload_offset": "0x29290",
+          "file_offset": "0x29490",
+          "va": "0x48229290",
+          "anchor": "Set Warranty Bit : %s\n",
+          "anchor_va": "0x482d3f00",
+          "before": "2de9f041",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_oem_img_auth_patch",
+          "payload_offset": "0xa6466",
+          "file_offset": "0xa6666",
+          "va": "0x482a6466",
+          "anchor": "[%s][oem] img auth fail (0x%x)\n",
+          "anchor_va": "0x482ff08c",
+          "before": "fff7fdf8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_check_secure_boot_patch",
+          "payload_offset": "0x2458c",
+          "file_offset": "0x2478c",
+          "va": "0x4822458c",
+          "anchor": "%s : Custom image, considered a FAC version",
+          "anchor_va": "0x482d1220",
+          "before": "fff70cff384631462a46",
+          "after": "0021016041654ff00001",
+          "size": 10,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_get_efuse_blow_status_patch",
+          "payload_offset": "0x28646",
+          "file_offset": "0x28846",
+          "va": "0x48228646",
+          "anchor": "%s: secure_lock %d\n",
+          "anchor_va": "0x482d3814",
+          "before": "1b20d9f7",
+          "after": "0020f8bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_patch",
+          "payload_offset": "0x94a00",
+          "file_offset": "0x94c00",
+          "va": "0x48294a00",
+          "anchor": ": Hash of data does not match digest in descriptor.\n",
+          "anchor_va": "0x482f8e04",
+          "before": "01f054f9",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_safe_memcmp_patch",
+          "payload_offset": "0x96826",
+          "file_offset": "0x96a26",
+          "va": "0x48296826",
+          "anchor": "Hash does not match!\n",
+          "anchor_va": "0x482f99ec",
+          "before": "fff741fa",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_2_patch",
+          "payload_offset": "0x95854",
+          "file_offset": "0x95a54",
+          "va": "0x48295854",
+          "anchor": "Error clearing avb.managed_verity_mode.\n",
+          "anchor_va": "0x482f9500",
+          "before": "00f0d6f8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_load_and_verify_vbmeta_patch",
+          "payload_offset": "0x940ce",
+          "file_offset": "0x942ce",
+          "va": "0x482940ce",
+          "anchor": ": Public key used to sign data does not match key in chain partition descriptor.\n",
+          "anchor_va": "0x482f8b24",
+          "before": "01f0edfd",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_enable_uart_logs_patch",
+          "payload_offset": "0xd5f48",
+          "file_offset": "0xd6148",
+          "va": "0x482d5f48",
+          "anchor": "mtk_printk_ctrl.disable_uart=1",
+          "anchor_va": "0x482d5f48",
+          "before": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d31",
+          "after": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d30",
+          "size": 30,
+          "bounds_ok": true
+        }
+      ]
+    },
+    {
+      "label": "phone2",
+      "builds": [
+        "A226BXXSBDYA1"
+      ],
+      "inputs": [
+        "LKs/phone2/lk2.bin",
+        "LKs/phone5/lk5.bin",
+        "moviles/movil22/lk.bin",
+        "moviles/movil28/lk.bin",
+        "moviles/movil31/lk.bin"
+      ],
+      "source_sha256": "bd1fa114d8bf2704b69820d07388fdc2e78fa2ab1678636eb7e4abd0b540c870",
+      "candidate_sha256": "895626bf603119bd39c60c5c60f29a5fd41ef6e271a369821ae9a93d58e8795a",
+      "candidate": "analysis/lk_audit_fixed/phone2/candidate.bin",
+      "base": "0x48200000",
+      "header_size": "0x200",
+      "payload_size": "0x16e19c",
+      "original_logic_completed": true,
+      "original_issues": [
+        "warranty_bit_restores_LR_without_returning"
+      ],
+      "corrected_static_checks": "passed",
+      "events": [
+        {
+          "patch": "lk_device_corrupted_patch",
+          "payload_offset": "0x9730a",
+          "file_offset": "0x9750a",
+          "va": "0x4829730a",
+          "anchor": "It can't be trusted and may not work properly.",
+          "anchor_va": "0x482f9c28",
+          "before": "00d0",
+          "after": "00bf",
+          "size": 2,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_do_decision_patch",
+          "payload_offset": "0x245a0",
+          "file_offset": "0x247a0",
+          "va": "0x482245a0",
+          "anchor": "_do_decision",
+          "anchor_va": "0x482d0f84",
+          "before": "f8b50446",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_userdata_wipe_patch",
+          "payload_offset": "0x28b64",
+          "file_offset": "0x28d64",
+          "va": "0x48228b64",
+          "anchor": "recovery\n--wipe_data\n--reason=ChangeDeviceState\n",
+          "anchor_va": "0x482d3d10",
+          "before": "784483b0",
+          "after": "0120f0bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_is_sbc_patch",
+          "payload_offset": "0x16c2a",
+          "file_offset": "0x16e2a",
+          "va": "0x48216c2a",
+          "anchor": "[SEC_POLICY] lock_state(default) = 0x%x",
+          "anchor_va": "0x482b3100",
+          "before": "c0f34000",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_warranty_bit_patch",
+          "payload_offset": "0x29290",
+          "file_offset": "0x29490",
+          "va": "0x48229290",
+          "anchor": "Set Warranty Bit : %s\n",
+          "anchor_va": "0x482d3f00",
+          "before": "2de9f041",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_oem_img_auth_patch",
+          "payload_offset": "0xa6466",
+          "file_offset": "0xa6666",
+          "va": "0x482a6466",
+          "anchor": "[%s][oem] img auth fail (0x%x)\n",
+          "anchor_va": "0x482ff08c",
+          "before": "fff7fdf8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_check_secure_boot_patch",
+          "payload_offset": "0x2458c",
+          "file_offset": "0x2478c",
+          "va": "0x4822458c",
+          "anchor": "%s : Custom image, considered a FAC version",
+          "anchor_va": "0x482d1220",
+          "before": "fff70cff384631462a46",
+          "after": "0021016041654ff00001",
+          "size": 10,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_get_efuse_blow_status_patch",
+          "payload_offset": "0x28646",
+          "file_offset": "0x28846",
+          "va": "0x48228646",
+          "anchor": "%s: secure_lock %d\n",
+          "anchor_va": "0x482d3814",
+          "before": "1b20d9f7",
+          "after": "0020f8bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_patch",
+          "payload_offset": "0x94a00",
+          "file_offset": "0x94c00",
+          "va": "0x48294a00",
+          "anchor": ": Hash of data does not match digest in descriptor.\n",
+          "anchor_va": "0x482f8e04",
+          "before": "01f054f9",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_safe_memcmp_patch",
+          "payload_offset": "0x96826",
+          "file_offset": "0x96a26",
+          "va": "0x48296826",
+          "anchor": "Hash does not match!\n",
+          "anchor_va": "0x482f99ec",
+          "before": "fff741fa",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_2_patch",
+          "payload_offset": "0x95854",
+          "file_offset": "0x95a54",
+          "va": "0x48295854",
+          "anchor": "Error clearing avb.managed_verity_mode.\n",
+          "anchor_va": "0x482f9500",
+          "before": "00f0d6f8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_load_and_verify_vbmeta_patch",
+          "payload_offset": "0x940ce",
+          "file_offset": "0x942ce",
+          "va": "0x482940ce",
+          "anchor": ": Public key used to sign data does not match key in chain partition descriptor.\n",
+          "anchor_va": "0x482f8b24",
+          "before": "01f0edfd",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_enable_uart_logs_patch",
+          "payload_offset": "0xd5f48",
+          "file_offset": "0xd6148",
+          "va": "0x482d5f48",
+          "anchor": "mtk_printk_ctrl.disable_uart=1",
+          "anchor_va": "0x482d5f48",
+          "before": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d31",
+          "after": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d30",
+          "size": 30,
+          "bounds_ok": true
+        }
+      ]
+    },
+    {
+      "label": "phone3",
+      "builds": [
+        "A226BXXS9DXD1"
+      ],
+      "inputs": [
+        "LKs/phone3/lk3.bin",
+        "LKs/phone9/lk9.bin",
+        "moviles/movil34/lk.bin"
+      ],
+      "source_sha256": "69efc03af9b3249a2c01b429399b8b4fb492c5295ed79a1ce83ef739a6838443",
+      "candidate_sha256": "55edc8f71a279f6d665daad75a821e1e1bb154afa2bf0ff3be6f6132216d6bfd",
+      "candidate": "analysis/lk_audit_fixed/phone3/candidate.bin",
+      "base": "0x48200000",
+      "header_size": "0x200",
+      "payload_size": "0x16e1ec",
+      "original_logic_completed": true,
+      "original_issues": [
+        "warranty_bit_restores_LR_without_returning"
+      ],
+      "corrected_static_checks": "passed",
+      "events": [
+        {
+          "patch": "lk_device_corrupted_patch",
+          "payload_offset": "0x9734a",
+          "file_offset": "0x9754a",
+          "va": "0x4829734a",
+          "anchor": "It can't be trusted and may not work properly.",
+          "anchor_va": "0x482f9c78",
+          "before": "00d0",
+          "after": "00bf",
+          "size": 2,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_do_decision_patch",
+          "payload_offset": "0x245a0",
+          "file_offset": "0x247a0",
+          "va": "0x482245a0",
+          "anchor": "_do_decision",
+          "anchor_va": "0x482d0fc4",
+          "before": "f8b50446",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_userdata_wipe_patch",
+          "payload_offset": "0x28b64",
+          "file_offset": "0x28d64",
+          "va": "0x48228b64",
+          "anchor": "recovery\n--wipe_data\n--reason=ChangeDeviceState\n",
+          "anchor_va": "0x482d3d50",
+          "before": "784483b0",
+          "after": "0120f0bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_is_sbc_patch",
+          "payload_offset": "0x16c2a",
+          "file_offset": "0x16e2a",
+          "va": "0x48216c2a",
+          "anchor": "[SEC_POLICY] lock_state(default) = 0x%x",
+          "anchor_va": "0x482b3140",
+          "before": "c0f34000",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_warranty_bit_patch",
+          "payload_offset": "0x29290",
+          "file_offset": "0x29490",
+          "va": "0x48229290",
+          "anchor": "Set Warranty Bit : %s\n",
+          "anchor_va": "0x482d3f40",
+          "before": "2de9f041",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_oem_img_auth_patch",
+          "payload_offset": "0xa64a6",
+          "file_offset": "0xa66a6",
+          "va": "0x482a64a6",
+          "anchor": "[%s][oem] img auth fail (0x%x)\n",
+          "anchor_va": "0x482ff0dc",
+          "before": "fff7fdf8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_check_secure_boot_patch",
+          "payload_offset": "0x2458c",
+          "file_offset": "0x2478c",
+          "va": "0x4822458c",
+          "anchor": "%s : Custom image, considered a FAC version",
+          "anchor_va": "0x482d1260",
+          "before": "fff70cff384631462a46",
+          "after": "0021016041654ff00001",
+          "size": 10,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_get_efuse_blow_status_patch",
+          "payload_offset": "0x28646",
+          "file_offset": "0x28846",
+          "va": "0x48228646",
+          "anchor": "%s: secure_lock %d\n",
+          "anchor_va": "0x482d3854",
+          "before": "1b20d9f7",
+          "after": "0020f8bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_patch",
+          "payload_offset": "0x94a40",
+          "file_offset": "0x94c40",
+          "va": "0x48294a40",
+          "anchor": ": Hash of data does not match digest in descriptor.\n",
+          "anchor_va": "0x482f8e54",
+          "before": "01f054f9",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_safe_memcmp_patch",
+          "payload_offset": "0x96866",
+          "file_offset": "0x96a66",
+          "va": "0x48296866",
+          "anchor": "Hash does not match!\n",
+          "anchor_va": "0x482f9a3c",
+          "before": "fff741fa",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_2_patch",
+          "payload_offset": "0x95894",
+          "file_offset": "0x95a94",
+          "va": "0x48295894",
+          "anchor": "Error clearing avb.managed_verity_mode.\n",
+          "anchor_va": "0x482f9550",
+          "before": "00f0d6f8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_load_and_verify_vbmeta_patch",
+          "payload_offset": "0x9410e",
+          "file_offset": "0x9430e",
+          "va": "0x4829410e",
+          "anchor": ": Public key used to sign data does not match key in chain partition descriptor.\n",
+          "anchor_va": "0x482f8b74",
+          "before": "01f0edfd",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_enable_uart_logs_patch",
+          "payload_offset": "0xd5f88",
+          "file_offset": "0xd6188",
+          "va": "0x482d5f88",
+          "anchor": "mtk_printk_ctrl.disable_uart=1",
+          "anchor_va": "0x482d5f88",
+          "before": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d31",
+          "after": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d30",
+          "size": 30,
+          "bounds_ok": true
+        }
+      ]
+    },
+    {
+      "label": "phone4",
+      "builds": [
+        "A226BXXS4AVF1"
+      ],
+      "inputs": [
+        "LKs/phone4/lk4.bin"
+      ],
+      "source_sha256": "83bd58c76e85e86ce0c5ceb1d9dc9da0ff40abd4d86beb5c9dd3d272c8556c83",
+      "candidate_sha256": "588ab168b07c6c4cccebcb3168366a4e3f0a9d1691b87c003bf2739eed575661",
+      "candidate": "analysis/lk_audit_fixed/phone4/candidate.bin",
+      "base": "0x48200000",
+      "header_size": "0x200",
+      "payload_size": "0x15edc4",
+      "original_logic_completed": true,
+      "original_issues": [
+        "warranty_bit_restores_LR_without_returning",
+        "dm_verity_replaces_only_half_of_BL",
+        "do_decision_starts_inside_PUSH_W"
+      ],
+      "corrected_static_checks": "passed",
+      "events": [
+        {
+          "patch": "lk_device_corrupted_patch",
+          "payload_offset": "0x8e5ec",
+          "file_offset": "0x8e7ec",
+          "va": "0x4828e5ec",
+          "anchor": "It can't be trusted and may not work properly.",
+          "anchor_va": "0x482ec41c",
+          "before": "fff744fe",
+          "after": "00bf00bf",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_do_decision_patch",
+          "payload_offset": "0x23dac",
+          "file_offset": "0x23fac",
+          "va": "0x48223dac",
+          "anchor": "_do_decision",
+          "anchor_va": "0x482c6ec8",
+          "before": "2de9f041",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_userdata_wipe_patch",
+          "payload_offset": "0x27dd0",
+          "file_offset": "0x27fd0",
+          "va": "0x48227dd0",
+          "anchor": "recovery\n--wipe_data\n--reason=ChangeDeviceState\n",
+          "anchor_va": "0x482c97a0",
+          "before": "784482b0",
+          "after": "012070bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_is_sbc_patch",
+          "payload_offset": "0x1657e",
+          "file_offset": "0x1677e",
+          "va": "0x4821657e",
+          "anchor": "[SEC_POLICY] lock_state(default) = 0x%x",
+          "anchor_va": "0x482a9160",
+          "before": "c0f34000",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_warranty_bit_patch",
+          "payload_offset": "0x284dc",
+          "file_offset": "0x286dc",
+          "va": "0x482284dc",
+          "anchor": "Set Warranty Bit : %s\n",
+          "anchor_va": "0x482c997c",
+          "before": "2de9f041",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_oem_img_auth_patch",
+          "payload_offset": "0x9c0c8",
+          "file_offset": "0x9c2c8",
+          "va": "0x4829c0c8",
+          "anchor": "[%s][oem] img auth fail (0x%x)\n",
+          "anchor_va": "0x482f12d0",
+          "before": "fff7b8f8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_check_secure_boot_patch",
+          "payload_offset": "0x23d98",
+          "file_offset": "0x23f98",
+          "va": "0x48223d98",
+          "anchor": "%s : Custom image, considered a FAC version",
+          "anchor_va": "0x482c7154",
+          "before": "fff70cff384631462a46",
+          "after": "0021016041654ff00001",
+          "size": 10,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_get_efuse_blow_status_patch",
+          "payload_offset": "0x27aca",
+          "file_offset": "0x27cca",
+          "va": "0x48227aca",
+          "anchor": "%s: secure_lock %d\n",
+          "anchor_va": "0x482c949c",
+          "before": "1b20daf7",
+          "after": "0020f8bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_patch",
+          "payload_offset": "0x8b970",
+          "file_offset": "0x8bb70",
+          "va": "0x4828b970",
+          "anchor": ": Hash of data does not match digest in descriptor.\n",
+          "anchor_va": "0x482eb5c8",
+          "before": "01f054f9",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_safe_memcmp_patch",
+          "payload_offset": "0x8d796",
+          "file_offset": "0x8d996",
+          "va": "0x4828d796",
+          "anchor": "Hash does not match!\n",
+          "anchor_va": "0x482ec1ac",
+          "before": "fff741fa",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_2_patch",
+          "payload_offset": "0x8c7c4",
+          "file_offset": "0x8c9c4",
+          "va": "0x4828c7c4",
+          "anchor": "Error clearing avb.managed_verity_mode.\n",
+          "anchor_va": "0x482ebcc4",
+          "before": "00f0d6f8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_load_and_verify_vbmeta_patch",
+          "payload_offset": "0x8b03e",
+          "file_offset": "0x8b23e",
+          "va": "0x4828b03e",
+          "anchor": ": Public key used to sign data does not match key in chain partition descriptor.\n",
+          "anchor_va": "0x482eb2ec",
+          "before": "01f0edfd",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_enable_uart_logs_patch",
+          "payload_offset": "0xcb98c",
+          "file_offset": "0xcbb8c",
+          "va": "0x482cb98c",
+          "anchor": "mtk_printk_ctrl.disable_uart=1",
+          "anchor_va": "0x482cb98c",
+          "before": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d31",
+          "after": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d30",
+          "size": 30,
+          "bounds_ok": true
+        }
+      ]
+    },
+    {
+      "label": "phone6",
+      "builds": [
+        "A226BXXS8DWK2"
+      ],
+      "inputs": [
+        "LKs/phone6/lk6.bin",
+        "moviles/movil27/lk.bin",
+        "moviles/movil35/lk.bin"
+      ],
+      "source_sha256": "06b225050120fc6feb72de051bb603cdda238e468dd132263b53b788075be5ff",
+      "candidate_sha256": "d090ec32be451eac619472c7be74aaee55fc98586fa3a56e58e11af729d24dda",
+      "candidate": "analysis/lk_audit_fixed/phone6/candidate.bin",
+      "base": "0x48200000",
+      "header_size": "0x200",
+      "payload_size": "0x16e1bc",
+      "original_logic_completed": true,
+      "original_issues": [
+        "warranty_bit_restores_LR_without_returning"
+      ],
+      "corrected_static_checks": "passed",
+      "events": [
+        {
+          "patch": "lk_device_corrupted_patch",
+          "payload_offset": "0x9730a",
+          "file_offset": "0x9750a",
+          "va": "0x4829730a",
+          "anchor": "It can't be trusted and may not work properly.",
+          "anchor_va": "0x482f9c48",
+          "before": "00d0",
+          "after": "00bf",
+          "size": 2,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_do_decision_patch",
+          "payload_offset": "0x24538",
+          "file_offset": "0x24738",
+          "va": "0x48224538",
+          "anchor": "_do_decision",
+          "anchor_va": "0x482d0f90",
+          "before": "f8b50446",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_userdata_wipe_patch",
+          "payload_offset": "0x28afc",
+          "file_offset": "0x28cfc",
+          "va": "0x48228afc",
+          "anchor": "recovery\n--wipe_data\n--reason=ChangeDeviceState\n",
+          "anchor_va": "0x482d3d1c",
+          "before": "784483b0",
+          "after": "0120f0bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_is_sbc_patch",
+          "payload_offset": "0x16c2a",
+          "file_offset": "0x16e2a",
+          "va": "0x48216c2a",
+          "anchor": "[SEC_POLICY] lock_state(default) = 0x%x",
+          "anchor_va": "0x482b3100",
+          "before": "c0f34000",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_warranty_bit_patch",
+          "payload_offset": "0x29228",
+          "file_offset": "0x29428",
+          "va": "0x48229228",
+          "anchor": "Set Warranty Bit : %s\n",
+          "anchor_va": "0x482d3f0c",
+          "before": "2de9f041",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_oem_img_auth_patch",
+          "payload_offset": "0xa6466",
+          "file_offset": "0xa6666",
+          "va": "0x482a6466",
+          "anchor": "[%s][oem] img auth fail (0x%x)\n",
+          "anchor_va": "0x482ff0ac",
+          "before": "fff7fdf8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_check_secure_boot_patch",
+          "payload_offset": "0x24524",
+          "file_offset": "0x24724",
+          "va": "0x48224524",
+          "anchor": "%s : Custom image, considered a FAC version",
+          "anchor_va": "0x482d122c",
+          "before": "fff70cff384631462a46",
+          "after": "0021016041654ff00001",
+          "size": 10,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_get_efuse_blow_status_patch",
+          "payload_offset": "0x285de",
+          "file_offset": "0x287de",
+          "va": "0x482285de",
+          "anchor": "%s: secure_lock %d\n",
+          "anchor_va": "0x482d3820",
+          "before": "1b20d9f7",
+          "after": "0020f8bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_patch",
+          "payload_offset": "0x94a00",
+          "file_offset": "0x94c00",
+          "va": "0x48294a00",
+          "anchor": ": Hash of data does not match digest in descriptor.\n",
+          "anchor_va": "0x482f8e24",
+          "before": "01f054f9",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_safe_memcmp_patch",
+          "payload_offset": "0x96826",
+          "file_offset": "0x96a26",
+          "va": "0x48296826",
+          "anchor": "Hash does not match!\n",
+          "anchor_va": "0x482f9a0c",
+          "before": "fff741fa",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_2_patch",
+          "payload_offset": "0x95854",
+          "file_offset": "0x95a54",
+          "va": "0x48295854",
+          "anchor": "Error clearing avb.managed_verity_mode.\n",
+          "anchor_va": "0x482f9520",
+          "before": "00f0d6f8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_load_and_verify_vbmeta_patch",
+          "payload_offset": "0x940ce",
+          "file_offset": "0x942ce",
+          "va": "0x482940ce",
+          "anchor": ": Public key used to sign data does not match key in chain partition descriptor.\n",
+          "anchor_va": "0x482f8b44",
+          "before": "01f0edfd",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_enable_uart_logs_patch",
+          "payload_offset": "0xd5f58",
+          "file_offset": "0xd6158",
+          "va": "0x482d5f58",
+          "anchor": "mtk_printk_ctrl.disable_uart=1",
+          "anchor_va": "0x482d5f58",
+          "before": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d31",
+          "after": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d30",
+          "size": 30,
+          "bounds_ok": true
+        }
+      ]
+    },
+    {
+      "label": "phone8",
+      "builds": [
+        "A226BXXSADXH1"
+      ],
+      "inputs": [
+        "LKs/phone8/lk8.bin",
+        "moviles/movil23/lk.bin"
+      ],
+      "source_sha256": "a569198badabfe2b6b41eec52a467ffcf17cf2dd467744120d3c6aae3a4c052a",
+      "candidate_sha256": "756b618b2a39a7735fe12de442fa355ef8bdff08397b617dec08fed51b643d4a",
+      "candidate": "analysis/lk_audit_fixed/phone8/candidate.bin",
+      "base": "0x48200000",
+      "header_size": "0x200",
+      "payload_size": "0x16e19c",
+      "original_logic_completed": true,
+      "original_issues": [
+        "warranty_bit_restores_LR_without_returning"
+      ],
+      "corrected_static_checks": "passed",
+      "events": [
+        {
+          "patch": "lk_device_corrupted_patch",
+          "payload_offset": "0x9730a",
+          "file_offset": "0x9750a",
+          "va": "0x4829730a",
+          "anchor": "It can't be trusted and may not work properly.",
+          "anchor_va": "0x482f9c28",
+          "before": "00d0",
+          "after": "00bf",
+          "size": 2,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_do_decision_patch",
+          "payload_offset": "0x245a0",
+          "file_offset": "0x247a0",
+          "va": "0x482245a0",
+          "anchor": "_do_decision",
+          "anchor_va": "0x482d0f84",
+          "before": "f8b50446",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_userdata_wipe_patch",
+          "payload_offset": "0x28b64",
+          "file_offset": "0x28d64",
+          "va": "0x48228b64",
+          "anchor": "recovery\n--wipe_data\n--reason=ChangeDeviceState\n",
+          "anchor_va": "0x482d3d10",
+          "before": "784483b0",
+          "after": "0120f0bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_is_sbc_patch",
+          "payload_offset": "0x16c2a",
+          "file_offset": "0x16e2a",
+          "va": "0x48216c2a",
+          "anchor": "[SEC_POLICY] lock_state(default) = 0x%x",
+          "anchor_va": "0x482b3100",
+          "before": "c0f34000",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_warranty_bit_patch",
+          "payload_offset": "0x29290",
+          "file_offset": "0x29490",
+          "va": "0x48229290",
+          "anchor": "Set Warranty Bit : %s\n",
+          "anchor_va": "0x482d3f00",
+          "before": "2de9f041",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_oem_img_auth_patch",
+          "payload_offset": "0xa6466",
+          "file_offset": "0xa6666",
+          "va": "0x482a6466",
+          "anchor": "[%s][oem] img auth fail (0x%x)\n",
+          "anchor_va": "0x482ff08c",
+          "before": "fff7fdf8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_check_secure_boot_patch",
+          "payload_offset": "0x2458c",
+          "file_offset": "0x2478c",
+          "va": "0x4822458c",
+          "anchor": "%s : Custom image, considered a FAC version",
+          "anchor_va": "0x482d1220",
+          "before": "fff70cff384631462a46",
+          "after": "0021016041654ff00001",
+          "size": 10,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_get_efuse_blow_status_patch",
+          "payload_offset": "0x28646",
+          "file_offset": "0x28846",
+          "va": "0x48228646",
+          "anchor": "%s: secure_lock %d\n",
+          "anchor_va": "0x482d3814",
+          "before": "1b20d9f7",
+          "after": "0020f8bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_patch",
+          "payload_offset": "0x94a00",
+          "file_offset": "0x94c00",
+          "va": "0x48294a00",
+          "anchor": ": Hash of data does not match digest in descriptor.\n",
+          "anchor_va": "0x482f8e04",
+          "before": "01f054f9",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_safe_memcmp_patch",
+          "payload_offset": "0x96826",
+          "file_offset": "0x96a26",
+          "va": "0x48296826",
+          "anchor": "Hash does not match!\n",
+          "anchor_va": "0x482f99ec",
+          "before": "fff741fa",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_2_patch",
+          "payload_offset": "0x95854",
+          "file_offset": "0x95a54",
+          "va": "0x48295854",
+          "anchor": "Error clearing avb.managed_verity_mode.\n",
+          "anchor_va": "0x482f9500",
+          "before": "00f0d6f8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_load_and_verify_vbmeta_patch",
+          "payload_offset": "0x940ce",
+          "file_offset": "0x942ce",
+          "va": "0x482940ce",
+          "anchor": ": Public key used to sign data does not match key in chain partition descriptor.\n",
+          "anchor_va": "0x482f8b24",
+          "before": "01f0edfd",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_enable_uart_logs_patch",
+          "payload_offset": "0xd5f48",
+          "file_offset": "0xd6148",
+          "va": "0x482d5f48",
+          "anchor": "mtk_printk_ctrl.disable_uart=1",
+          "anchor_va": "0x482d5f48",
+          "before": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d31",
+          "after": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d30",
+          "size": 30,
+          "bounds_ok": true
+        }
+      ]
+    },
+    {
+      "label": "movil25",
+      "builds": [
+        "A226BXXU4AVB1"
+      ],
+      "inputs": [
+        "moviles/movil25/lk.bin",
+        "moviles/movil30/lk.bin"
+      ],
+      "source_sha256": "9162d97037c5810dbf210e3e22f26bb3ef1d8cf05d92097f16397d6163e2e27a",
+      "candidate_sha256": "409fe3f0a806ea2d1006b99e892def9ae69bb1a00c238f04ae27883e86f8e3bf",
+      "candidate": "analysis/lk_audit_fixed/movil25/candidate.bin",
+      "base": "0x48200000",
+      "header_size": "0x200",
+      "payload_size": "0x15edc4",
+      "original_logic_completed": true,
+      "original_issues": [
+        "warranty_bit_restores_LR_without_returning",
+        "dm_verity_replaces_only_half_of_BL",
+        "do_decision_starts_inside_PUSH_W"
+      ],
+      "corrected_static_checks": "passed",
+      "events": [
+        {
+          "patch": "lk_device_corrupted_patch",
+          "payload_offset": "0x8e5ec",
+          "file_offset": "0x8e7ec",
+          "va": "0x4828e5ec",
+          "anchor": "It can't be trusted and may not work properly.",
+          "anchor_va": "0x482ec41c",
+          "before": "fff744fe",
+          "after": "00bf00bf",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_do_decision_patch",
+          "payload_offset": "0x23dac",
+          "file_offset": "0x23fac",
+          "va": "0x48223dac",
+          "anchor": "_do_decision",
+          "anchor_va": "0x482c6ec8",
+          "before": "2de9f041",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_userdata_wipe_patch",
+          "payload_offset": "0x27dd0",
+          "file_offset": "0x27fd0",
+          "va": "0x48227dd0",
+          "anchor": "recovery\n--wipe_data\n--reason=ChangeDeviceState\n",
+          "anchor_va": "0x482c97a0",
+          "before": "784482b0",
+          "after": "012070bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_is_sbc_patch",
+          "payload_offset": "0x1657e",
+          "file_offset": "0x1677e",
+          "va": "0x4821657e",
+          "anchor": "[SEC_POLICY] lock_state(default) = 0x%x",
+          "anchor_va": "0x482a9160",
+          "before": "c0f34000",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_warranty_bit_patch",
+          "payload_offset": "0x284dc",
+          "file_offset": "0x286dc",
+          "va": "0x482284dc",
+          "anchor": "Set Warranty Bit : %s\n",
+          "anchor_va": "0x482c997c",
+          "before": "2de9f041",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_oem_img_auth_patch",
+          "payload_offset": "0x9c0c8",
+          "file_offset": "0x9c2c8",
+          "va": "0x4829c0c8",
+          "anchor": "[%s][oem] img auth fail (0x%x)\n",
+          "anchor_va": "0x482f12d0",
+          "before": "fff7b8f8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_check_secure_boot_patch",
+          "payload_offset": "0x23d98",
+          "file_offset": "0x23f98",
+          "va": "0x48223d98",
+          "anchor": "%s : Custom image, considered a FAC version",
+          "anchor_va": "0x482c7154",
+          "before": "fff70cff384631462a46",
+          "after": "0021016041654ff00001",
+          "size": 10,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_get_efuse_blow_status_patch",
+          "payload_offset": "0x27aca",
+          "file_offset": "0x27cca",
+          "va": "0x48227aca",
+          "anchor": "%s: secure_lock %d\n",
+          "anchor_va": "0x482c949c",
+          "before": "1b20daf7",
+          "after": "0020f8bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_patch",
+          "payload_offset": "0x8b970",
+          "file_offset": "0x8bb70",
+          "va": "0x4828b970",
+          "anchor": ": Hash of data does not match digest in descriptor.\n",
+          "anchor_va": "0x482eb5c8",
+          "before": "01f054f9",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_safe_memcmp_patch",
+          "payload_offset": "0x8d796",
+          "file_offset": "0x8d996",
+          "va": "0x4828d796",
+          "anchor": "Hash does not match!\n",
+          "anchor_va": "0x482ec1ac",
+          "before": "fff741fa",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_2_patch",
+          "payload_offset": "0x8c7c4",
+          "file_offset": "0x8c9c4",
+          "va": "0x4828c7c4",
+          "anchor": "Error clearing avb.managed_verity_mode.\n",
+          "anchor_va": "0x482ebcc4",
+          "before": "00f0d6f8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_load_and_verify_vbmeta_patch",
+          "payload_offset": "0x8b03e",
+          "file_offset": "0x8b23e",
+          "va": "0x4828b03e",
+          "anchor": ": Public key used to sign data does not match key in chain partition descriptor.\n",
+          "anchor_va": "0x482eb2ec",
+          "before": "01f0edfd",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_enable_uart_logs_patch",
+          "payload_offset": "0xcb98c",
+          "file_offset": "0xcbb8c",
+          "va": "0x482cb98c",
+          "anchor": "mtk_printk_ctrl.disable_uart=1",
+          "anchor_va": "0x482cb98c",
+          "before": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d31",
+          "after": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d30",
+          "size": 30,
+          "bounds_ok": true
+        }
+      ]
+    },
+    {
+      "label": "movil32",
+      "builds": [
+        "A226BXXS5BVI6"
+      ],
+      "inputs": [
+        "moviles/movil32/lk.bin"
+      ],
+      "source_sha256": "11815d4869dc8b2a7052e862bcb2580d943b54403950ce85bb4342e9279a5b45",
+      "candidate_sha256": "a29c44c2f0645c74b0793f97ccc64686b05db15cd38c2a94f66db4cb03978cb7",
+      "candidate": "analysis/lk_audit_fixed/movil32/candidate.bin",
+      "base": "0x48200000",
+      "header_size": "0x200",
+      "payload_size": "0x161ff4",
+      "original_logic_completed": true,
+      "original_issues": [
+        "warranty_bit_restores_LR_without_returning",
+        "do_decision_starts_inside_PUSH_W"
+      ],
+      "corrected_static_checks": "passed",
+      "events": [
+        {
+          "patch": "lk_device_corrupted_patch",
+          "payload_offset": "0x8f3ea",
+          "file_offset": "0x8f5ea",
+          "va": "0x4828f3ea",
+          "anchor": "It can't be trusted and may not work properly.",
+          "anchor_va": "0x482eee14",
+          "before": "00d0",
+          "after": "00bf",
+          "size": 2,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_do_decision_patch",
+          "payload_offset": "0x246a8",
+          "file_offset": "0x248a8",
+          "va": "0x482246a8",
+          "anchor": "_do_decision",
+          "anchor_va": "0x482c9534",
+          "before": "2de9f041",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_userdata_wipe_patch",
+          "payload_offset": "0x28a8c",
+          "file_offset": "0x28c8c",
+          "va": "0x48228a8c",
+          "anchor": "recovery\n--wipe_data\n--reason=ChangeDeviceState\n",
+          "anchor_va": "0x482cc090",
+          "before": "784482b0",
+          "after": "012070bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_is_sbc_patch",
+          "payload_offset": "0x16db2",
+          "file_offset": "0x16fb2",
+          "va": "0x48216db2",
+          "anchor": "[SEC_POLICY] lock_state(default) = 0x%x",
+          "anchor_va": "0x482ab67c",
+          "before": "c0f34000",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_warranty_bit_patch",
+          "payload_offset": "0x291a0",
+          "file_offset": "0x293a0",
+          "va": "0x482291a0",
+          "anchor": "Set Warranty Bit : %s\n",
+          "anchor_va": "0x482cc258",
+          "before": "2de9f041",
+          "after": "00207047",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_oem_img_auth_patch",
+          "payload_offset": "0x9e5e0",
+          "file_offset": "0x9e7e0",
+          "va": "0x4829e5e0",
+          "anchor": "[%s][oem] img auth fail (0x%x)\n",
+          "anchor_va": "0x482f4278",
+          "before": "fff7b8f8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_check_secure_boot_patch",
+          "payload_offset": "0x24694",
+          "file_offset": "0x24894",
+          "va": "0x48224694",
+          "anchor": "%s : Custom image, considered a FAC version",
+          "anchor_va": "0x482c9788",
+          "before": "fff70cff384631462a46",
+          "after": "0021016041654ff00001",
+          "size": 10,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_get_efuse_blow_status_patch",
+          "payload_offset": "0x28612",
+          "file_offset": "0x28812",
+          "va": "0x48228612",
+          "anchor": "%s: secure_lock %d\n",
+          "anchor_va": "0x482cbb9c",
+          "before": "1b20d9f7",
+          "after": "0020f8bd",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_patch",
+          "payload_offset": "0x8cae0",
+          "file_offset": "0x8cce0",
+          "va": "0x4828cae0",
+          "anchor": ": Hash of data does not match digest in descriptor.\n",
+          "anchor_va": "0x482edff0",
+          "before": "01f054f9",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_safe_memcmp_patch",
+          "payload_offset": "0x8e906",
+          "file_offset": "0x8eb06",
+          "va": "0x4828e906",
+          "anchor": "Hash does not match!\n",
+          "anchor_va": "0x482eebd8",
+          "before": "fff741fa",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_avb_slot_verify_2_patch",
+          "payload_offset": "0x8d934",
+          "file_offset": "0x8db34",
+          "va": "0x4828d934",
+          "anchor": "Error clearing avb.managed_verity_mode.\n",
+          "anchor_va": "0x482ee6ec",
+          "before": "00f0d6f8",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_load_and_verify_vbmeta_patch",
+          "payload_offset": "0x8c1ae",
+          "file_offset": "0x8c3ae",
+          "va": "0x4828c1ae",
+          "anchor": ": Public key used to sign data does not match key in chain partition descriptor.\n",
+          "anchor_va": "0x482edd10",
+          "before": "01f0edfd",
+          "after": "4ff00000",
+          "size": 4,
+          "bounds_ok": true
+        },
+        {
+          "patch": "lk_enable_uart_logs_patch",
+          "payload_offset": "0xce2a0",
+          "file_offset": "0xce4a0",
+          "va": "0x482ce2a0",
+          "anchor": "mtk_printk_ctrl.disable_uart=1",
+          "anchor_va": "0x482ce2a0",
+          "before": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d31",
+          "after": "6d746b5f7072696e746b5f6374726c2e64697361626c655f756172743d30",
+          "size": 30,
+          "bounds_ok": true
+        }
+      ]
+    }
+  ]
+}
